@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="./style.css">
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/intersection-observer@0.12.2/intersection-observer.min.js"></script>
+   <title>Fantasy League</title>
+</head>
+<body>
+   <button class="scrollTop opacityLow"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"></path></svg></button>
+
+   <header>
+      <!-- a classer i header för navigera mellan main parents -->
+      <a class="opacityLow" href="#matches">Matcher</a>
+      <a class="opacityLow" href="#table">Poängställning</a>
+      <a class="opacityLow" href="#rules">Regler</a>
+      <div class="header-modeWrapper">
+
+         <!-- 2 buttons för switcha mellan lightmode/darkmode och gör click handle med onclick -->
+         <button onclick="setTheme('lightmode', true)" data-type="lightmode" class="checkbox-switch opacityLow">
+            <div></div>
+            <span>Lightmode</span>
+         </button>
+         <button onclick="setTheme('darkmode', true)" data-type="darkmode" class="checkbox-switch opacityLow">
+            <div></div>
+            <span>Darkmode</span>
+         </button>
+      </div>
+   </header>
+
+   <center>
+      <div id="matches" class="matches intersect">
+     
+      </div>
+      <table id="table" class="intersect">
+         <thead>
+             <tr>
+                 <th>Position</th>
+                 <th>Lag</th>
+                 <th>Matcher</th>
+                 <th>Vinster</th>
+                 <th>Förluster</th>
+                 <th>Oavgjort</th>
+                 <th>Gjorda mål</th>
+                 <th>Insläppta mål</th>
+                 <th>Målskillnad</th>
+                 <th>Win Rate %</th>
+                 <th>Poäng</th>
+             </tr>
+         </thead>
+         <tbody class="tableWrapper">
+            
+         </tbody>
+     </table>
+     <h5>Spelregler - Fantasy Liga</h5>
+     <ul id="rules" class="intersect">
+         <li>Varje vinst ger <span class="bold">3 poäng</span>.</li>
+         <li>Oavgjort ger <span class="bold">1 poäng</span>.</li>
+         <li>Förlust ger <span class="bold">0 poäng</span>.</li>
+         <li>Lagen rankas efter totalpoäng. Om poängen är lika avgör <span class="bold">målskillnad</span>.</li>
+         <li>Om målskillnaden också är lika, räknas <span class="bold">antal gjorda mål</span>.</li>
+         <li>Alla matcher spelas enligt Svenska fotbollsförbundets regler.</li>
+         <li>Ligan kan ändra regler vid behov, men poängsystemet förblir samma.</li>
+     </ul>
+   </center>
+   <footer>
+      <img src="./logodark.png" alt="">
+      <h2>© 2025 FantasyLeague – Alla rättigheter förbehållna.</h2>
+   </footer>
+   <script type="text/javascript" src="./app.js"></script>
+
+</body>
